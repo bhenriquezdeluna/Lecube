@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lecube — Estudio de Interiorismo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #F5F2EE;
+      --charcoal: #1C1C1A;
+      --mid: #9A8F82;
+      --accent: #C8B89A;
+      --white: #FDFCFA;
+    }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      background: var(--white);
+      color: var(--charcoal);
+    }
+
+    /* ── NAVEGACIÓN ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+      border-bottom: 1px solid #E8E4DF;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 36px;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mid);
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--charcoal); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--cream);
+      padding: 80px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 64px;
+      font-weight: 300;
+      line-height: 1.1;
+    }
+
+    .hero-text h1 em {
+      font-style: italic;
+      color: var(--mid);
+    }
+
+    .hero-text p {
+      margin-top: 20px;
+      font-size: 15px;
+      color: var(--mid);
+      line-height: 1.9;
+      max-width: 340px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 32px;
+      padding: 12px 28px;
+      border: 1px solid var(--charcoal);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--charcoal);
+      color: var(--white);
+    }
+
+    .hero-img {
+      width: 420px;
+      min-width: 320px;
+      height: 480px;
+      background: #D8D0C4;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-img span {
+      font-size: 12px;
+      color: #A09488;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── SECCIONES ── */
+    section { padding: 72px 48px; }
+
+    .label {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 300;
+    }
+
+    /* ── PORTFOLIO ── */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .proyecto {
+      aspect-ratio: 3/4;
+      background: #D0C8BC;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .proyecto:nth-child(2) { background: #C4BBB0; margin-top: 32px; }
+    .proyecto:nth-child(3) { background: #B8AFA4; }
+
+    .proyecto-label {
+      background: rgba(28,28,26,0.5);
+      color: var(--white);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+    }
+
+    /* ── SOBRE EL ESTUDIO ── */
+    .about {
+      background: var(--charcoal);
+      display: flex;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-img {
+      width: 360px;
+      min-width: 280px;
+      height: 400px;
+      background: #2E2E2B;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-img span {
+      font-size: 11px;
+      color: #4A4A47;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .about .label { color: var(--accent); }
+
+    .about .section-title { color: var(--white); }
+
+    .about p {
+      margin-top: 20px;
+      font-size: 15px;
+      color: var(--mid);
+      line-height: 1.9;
+    }
+
+    /* ── SERVICIOS ── */
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: #E8E4DF;
+      border: 1px solid #E8E4DF;
+      margin-top: 32px;
+    }
+
+    .servicio {
+      background: var(--white);
+      padding: 36px 28px;
+    }
+
+    .servicio h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .servicio p {
+      font-size: 13px;
+      color: var(--mid);
+      line-height: 1.8;
+    }
+
+    /* ── CONTACTO ── */
+    .contacto {
+      background: var(--cream);
+      text-align: center;
+      padding: 80px 48px;
+    }
+
+    .contacto .section-title { margin-bottom: 16px; }
+
+    .contacto p {
+      font-size: 15px;
+      color: var(--mid);
+      margin-bottom: 32px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid #E8E4DF;
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer span {
+      font-size: 11px;
+      color: var(--mid);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 20px 24px; }
+      nav ul { gap: 20px; }
+      .hero { flex-direction: column; padding: 48px 24px; }
+      .hero-img { width: 100%; min-width: unset; height: 280px; }
+      .hero-text h1 { font-size: 44px; }
+      section { padding: 48px 24px; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .proyecto:nth-child(2) { margin-top: 0; }
+      .about { flex-direction: column; padding: 48px 24px; }
+      .about-img { width: 100%; min-width: unset; height: 260px; }
+      .servicios-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <nav>
+    <div class="logo">Lecube</div>
+    <ul>
+      <li><a href="#portfolio">Proyectos</a></li>
+      <li><a href="#estudio">Estudio</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Espacios que<br><em>inspiran</em><br>a vivir</h1>
+      <p>Estudio de interiorismo en Bilbao. Diseñamos ambientes únicos donde la elegancia y la funcionalidad conviven en perfecta armonía.</p>
+      <a href="#portfolio" class="btn">Ver proyectos</a>
+    </div>
+    <div class="hero-img">
+      <span>Aquí va tu foto</span>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="label">Portfolio</div>
+    <div class="section-title">Proyectos recientes</div>
+    <div class="portfolio-grid">
+      <div class="proyecto"><span class="proyecto-label">Vivienda · Bilbao</span></div>
+      <div class="proyecto"><span class="proyecto-label">Local comercial</span></div>
+      <div class="proyecto"><span class="proyecto-label">Reforma integral</span></div>
+    </div>
+  </section>
+
+  <!-- SOBRE EL ESTUDIO -->
+  <section class="about" id="estudio">
+    <div class="about-img"><span>Foto del estudio</span></div>
+    <div>
+      <div class="label">El estudio</div>
+      <div class="section-title">Diseño con propósito</div>
+      <p>En Lecube cada proyecto es una conversación entre el espacio y quien lo habita. Escuchamos, interpretamos y creamos ambientes que reflejan la esencia de cada cliente.</p>
+      <p style="margin-top: 16px;">Con sede en Bilbao, trabajamos en proyectos residenciales y comerciales en todo el País Vasco.</p>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="label">Servicios</div>
+    <div class="section-title">Lo que ofrecemos</div>
+    <div class="servicios-grid">
+      <div class="servicio">
+        <h3>Diseño integral</h3>
+        <p>Desde el concepto hasta la entrega final, acompañándote en cada decisión del proceso.</p>
+      </div>
+      <div class="servicio">
+        <h3>Reformas</h3>
+        <p>Transformamos tu espacio actual sin perder su carácter, optimizando cada rincón.</p>
+      </div>
+      <div class="servicio">
+        <h3>Visualización 3D</h3>
+        <p>Ve cómo quedará tu espacio antes de empezar la obra con renders fotorrealistas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contacto" id="contacto">
+    <div class="label">Contacto</div>
+    <div class="section-title">Hablemos de tu proyecto</div>
+    <p>Cuéntanos qué tienes en mente y te respondemos en menos de 24h.</p>
+    <a href="mailto:hola@lecube.es" class="btn">hola@lecube.es</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2025 Lecube Studio · Bilbao</span>
+    <span>Diseño de interiores</span>
+  </footer>
+
+</body>
+</html>
